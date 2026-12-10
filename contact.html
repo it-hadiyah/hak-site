@@ -34,15 +34,15 @@
     <div class="container mx-auto px-6 h-16 flex items-center justify-between">
 
         <!-- Logo -->
-        <a href="index.html#home" class="flex items-center gap-3">
-            <div class="h-10 w-[210px]">
+        <a href="index.html#home" class="flex shrink-0 items-center gap-3">
+            <div class="h-10 w-36 sm:w-[180px] 2xl:w-[210px]">
                 <img src="images/logo.png" alt="شعار هدية الخير" class="h-full w-full object-contain"
                      data-i18n-alt="logo.alt">
             </div>
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-bold">
+        <nav class="hidden xl:flex items-center gap-3 text-sm font-bold 2xl:gap-6">
             <a class="nav-link text-gray-700 hover:text-[#017768] transition" href="index.html#home"
                data-i18n="nav.home">الرئيسية</a>
             <a class="nav-link text-gray-700 hover:text-[#017768] transition" href="index.html#about" data-i18n="nav.about">من
@@ -89,7 +89,7 @@
 
                 <!-- Dropdown Menu -->
                 <div id="langDropdown"
-                     class="absolute left-0 rtl:right-0 rtl:left-auto mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top scale-95 group-hover:scale-100">
+                     class="absolute end-0 top-full w-40 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top scale-95 group-hover:scale-100">
                     <button data-lang="ar"
                             class="lang-option w-full flex items-center gap-3 px-4 py-3 hover:bg-[#017768]/5 transition text-right rtl:text-right ltr:text-left">
                     <span class="text-xl">
@@ -126,14 +126,14 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition"
+        <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition"
                 aria-label="القائمة" data-i18n-aria="btn.mobileMenu">☰
         </button>
     </div>
 
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="md:hidden hidden border-t border-gray-100 bg-white">
+    <div id="mobileMenu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-100 bg-white xl:hidden">
         <div class="container mx-auto px-6 py-4 flex flex-col gap-3 font-bold">
             <a class="nav-link text-gray-700 hover:text-[#017768]" href="index.html#home" data-i18n="nav.home">الرئيسية</a>
             <a class="nav-link text-gray-700 hover:text-[#017768]" href="index.html#about" data-i18n="nav.about">من نحن</a>
@@ -163,7 +163,7 @@
                 <span class="block text-xs text-gray-400 font-normal mb-3 px-1"
                       data-i18n="footer.follow">اختر اللغة</span>
 
-                <div class="flex w-full bg-gray-100 p-1 rounded-xl">
+                <div class="grid w-full grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:grid-cols-4">
                     <button data-lang="ar"
                             class="lang-option-mobile flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all duration-200">
                         <img src="images/saudi-arabia.svg" alt="SA" class="w-4 h-4 object-contain">
@@ -197,7 +197,7 @@
 <main class="pt-16">
 
   <!-- Contact Banner -->
-  <section class="border-b border-[#017768]/10 bg-gradient-to-b from-[#017768]/10 to-[#017768]/5" aria-labelledby="contact-title">
+  <section class="border-b border-[#017768]/10 bg-gradient-to-br from-[#d9eee8] via-[#f4f8f3] to-[#f2e6cd] rtl:bg-gradient-to-bl" aria-labelledby="contact-title">
     <div class="container mx-auto px-4 sm:px-6">
       <nav class="pt-3 md:pt-6" aria-label="مسار التنقل" data-i18n-aria="contact.breadcrumb">
         <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:gap-x-3 sm:gap-y-2">
@@ -224,8 +224,8 @@
 
   <!-- Contact Details -->
   <section id="contact" class="bg-gradient-to-b from-white to-gray-50 py-12 md:py-16">
-    <div class="container mx-auto px-6">
-      <div class="grid lg:grid-cols-5 gap-10 items-start">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="grid gap-6 lg:grid-cols-5 lg:gap-10 items-start">
         <!-- Contact Info -->
         <div class="lg:col-span-2 space-y-6">
           <div class="bg-white p-7 rounded-3xl shadow-lg hover:shadow-xl transition duration-300 border border-gray-100 flex items-start gap-5">
@@ -235,9 +235,9 @@
                 <path d="M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"></path>
               </svg>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="text-lg font-bold text-[#017768] mb-1" data-i18n="contact.emailTitle">البريد الإلكتروني</h3>
-              <a href="mailto:info@hak.com.sa" class="text-gray-600 hover:text-[#b9995e] transition" dir="ltr">info@hak.com.sa</a>
+              <a href="mailto:info@hak.com.sa" class="break-all text-gray-600 hover:text-[#b9995e] transition" dir="ltr">info@hak.com.sa</a>
             </div>
           </div>
 
@@ -268,7 +268,7 @@
         </div>
 
         <!-- Contact Form -->
-        <div class="lg:col-span-3">
+        <div class="min-w-0 lg:col-span-3">
           <div class="bg-white p-5 sm:p-8 md:p-10 rounded-3xl shadow-lg border border-gray-100">
             <h2 class="text-2xl font-extrabold text-[#017768] mb-2" data-i18n="contact.formTitle">أرسل لنا رسالة</h2>
             <p class="text-gray-500 mb-8" data-i18n="contact.formSubtitle">يسعدنا سماع استفساراتكم وسنرد عليكم في أقرب وقت.</p>
@@ -332,7 +332,7 @@
 <!-- Footer -->
 <footer class="bg-[#014f45] text-white pt-14 pb-6">
   <div class="container mx-auto px-6">
-    <div class="grid md:grid-cols-3 gap-10 text-center md:text-start">
+    <div class="grid grid-cols-1 gap-10 text-center md:grid-cols-3 md:text-start">
 
       <!-- Logo + About -->
       <div class="space-y-4">
@@ -356,7 +356,7 @@
       <!-- Social -->
       <div>
         <h3 class="font-bold text-lg mb-4 text-[#b9995e]" data-i18n="footer.follow">تابعنا</h3>
-        <div class="flex justify-center md:justify-start gap-4">
+        <div class="flex flex-wrap justify-center gap-3 md:justify-start">
           <a href="https://www.linkedin.com/in/hadiyahalkhair" target="_blank"
              class="bg-white/10 hover:bg-[#b9995e] transition p-3 rounded-full" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin-in text-white text-lg"></i>
