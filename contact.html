@@ -196,28 +196,35 @@
 <!-- Main Content -->
 <main class="pt-16">
 
-  <!-- Breadcrumb -->
-  <section class="bg-gray-50 border-b border-gray-100">
-    <div class="container mx-auto px-6 py-4">
-      <nav class="text-sm text-gray-500 flex items-center gap-2 flex-wrap" aria-label="مسار التنقل" data-i18n-aria="contact.breadcrumb">
-        <a href="index.html" class="hover:text-[#017768] transition" data-i18n="nav.home">الرئيسية</a>
-        <span class="text-gray-300">/</span>
-        <span class="text-[#017768] font-bold" aria-current="page" data-i18n="nav.contact">تواصل معنا</span>
+  <!-- Contact Banner -->
+  <section class="border-b border-[#017768]/10 bg-gradient-to-b from-[#017768]/10 to-[#017768]/5" aria-labelledby="contact-title">
+    <div class="container mx-auto px-6">
+      <nav class="pt-4 md:pt-6" aria-label="مسار التنقل" data-i18n-aria="contact.breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <li>
+            <a href="index.html" class="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium text-gray-600 transition hover:bg-white hover:text-[#017768] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#017768]">
+              <i class="fa-solid fa-house text-xs text-[#017768]" aria-hidden="true"></i>
+              <span data-i18n="nav.home">الرئيسية</span>
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 rtl:rotate-180" aria-hidden="true"></i>
+            <span class="rounded-full border border-[#017768]/15 bg-white px-3 py-1.5 font-bold text-[#017768]"
+                  aria-current="page" data-i18n="nav.contact">تواصل معنا</span>
+          </li>
+        </ol>
       </nav>
+
+      <div class="pt-6 pb-10 text-center md:pt-8 md:pb-14">
+        <h1 id="contact-title" class="mb-4 text-4xl font-extrabold text-[#017768] md:text-5xl" data-i18n="nav.contact">تواصل معنا</h1>
+        <p class="mx-auto max-w-3xl text-base leading-relaxed text-gray-600 md:text-lg" data-i18n="contact.description">فريقنا جاهز للإجابة على استفساراتكم ومناقشة فرص التعاون والاستثمار.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Contact Page -->
-  <section id="contact" class="py-20 bg-gradient-to-b from-white to-gray-50">
+  <!-- Contact Details -->
+  <section id="contact" class="bg-gradient-to-b from-white to-gray-50 py-12 md:py-16">
     <div class="container mx-auto px-6">
-
-      <div class="text-center mb-16">
-        <div class="inline-block px-5 py-2 mb-5 bg-[#017768]/10 text-[#017768] rounded-full text-sm font-bold tracking-wide"
-             data-i18n="contact.badge">تواصل معنا</div>
-        <h1 class="text-4xl md:text-5xl font-extrabold text-[#017768] mb-6" data-i18n="contact.title">نحن على <span class="text-[#b9995e]">أتم الاستعداد</span></h1>
-        <p class="max-w-3xl mx-auto text-gray-600 text-lg leading-relaxed" data-i18n="contact.description">فريقنا جاهز للإجابة على استفساراتكم ومناقشة فرص التعاون والاستثمار.</p>
-      </div>
-
       <div class="grid lg:grid-cols-5 gap-10 items-start">
         <!-- Contact Info -->
         <div class="lg:col-span-2 space-y-6">
