@@ -58,6 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.reload();
     }
 
+    document.querySelector('[data-i18n-toggle]')?.addEventListener('click', () => {
+        selectLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
     document.querySelectorAll('.lang-option').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -115,7 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc && translations[lang]) {
-            metaDesc.content = translations[lang]['meta.description'] || '';
+            const key = metaDesc.dataset.i18nContent || 'meta.description';
+            metaDesc.content = translations[lang][key] || metaDesc.content;
         }
         if (translations[lang]) {
             document.title = translations[lang]['meta.title'] || document.title;
@@ -140,6 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const key = el.getAttribute('data-i18n-aria');
             const translation = translations[lang]?.[key];
             if (translation) el.setAttribute('aria-label', translation);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            const translation = translations[lang]?.[key];
+            if (translation) el.setAttribute('placeholder', translation);
         });
 
         document.querySelectorAll('[data-i18n-list]').forEach(el => {

@@ -349,6 +349,26 @@
     height: auto;
 }
 
+.gallery-watch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .35rem;
+    color: #b9995e;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.gallery-watch-link::after {
+    content: "\2197";
+}
+
+.gallery-watch-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
 .gallery-icon-button[hidden] {
     display: none;
 }

@@ -127,14 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (caption.childElementCount) button.append(caption);
         }
 
-        button.addEventListener('click', () => {
-            const videoUrl = item.youtube || item.src;
-            if (item.type === 'video' && isYouTubeUrl(videoUrl)) {
-                window.open(videoUrl, '_blank', 'noopener,noreferrer');
-                return;
-            }
-            openItem(item);
-        });
+        button.addEventListener('click', () => openItem(item));
         card.append(button);
         return card;
     };
@@ -206,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             image.alt = getLocalizedValue(item.alt);
             image.decoding = 'async';
             viewer.append(image);
-        } else if (item.youtube || /^https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\//i.test(item.src)) {
+        } else if (item.youtube || isYouTubeUrl(item.src)) {
             const videoUrl = item.youtube || item.src;
             let videoId = '';
             try {
@@ -226,12 +219,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const frame = document.createElement('iframe');
             frame.className = 'gallery-video-frame';
-            frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+            frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
             frame.title = getLocalizedValue(item.title) || getLocalizedValue(item.alt);
-            frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
             frame.allowFullscreen = true;
-            frame.loading = 'lazy';
             viewer.append(frame);
+
+            const watchLink = document.createElement('a');
+            watchLink.className = 'gallery-watch-link';
+            watchLink.href = videoUrl;
+            watchLink.target = '_blank';
+            watchLink.rel = 'noopener noreferrer';
+            watchLink.textContent = getTranslation('gallery.watchOnYouTube') || 'YouTube';
+            viewer.append(watchLink);
         } else {
             const video = document.createElement('video');
             video.className = 'gallery-video-player';
