@@ -320,6 +320,32 @@
     font-weight: 800;
 }
 
+.popup-product-add {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: .35rem .75rem;
+    border-radius: .65rem;
+    background: #017768;
+    color: #fff;
+    font-size: .76rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color .25s ease, transform .25s ease;
+}
+
+.popup-product-add:hover {
+    background: #015f53;
+    transform: translateY(-1px);
+}
+
+.popup-product-add:focus-visible {
+    outline: 3px solid rgba(1, 119, 104, .28);
+    outline-offset: 2px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
     .popup-body {

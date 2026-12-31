@@ -140,6 +140,10 @@
             link.href = `https://store.hak.com.sa/${storeLang}/${link.dataset.productSlug}`;
         });
 
+        overlay.querySelectorAll('[data-store-link]').forEach((link) => {
+            link.href = `https://store.hak.com.sa/${storeLang}`;
+        });
+
         if (storeBtn) {
             storeBtn.href = `https://store.hak.com.sa/${storeLang}`;
         }
