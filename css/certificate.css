@@ -25,6 +25,8 @@
     overflow: hidden;
     color: #eef7f5;
     scroll-margin-top: 4.5rem;
+    /* Fallback spacing (Tailwind py-* utilities also apply when available). */
+    padding-block: clamp(4.25rem, 8vw, 6.5rem);
     background:
         radial-gradient(1100px 620px at 88% -12%, rgba(201, 164, 92, .18), transparent 62%),
         radial-gradient(900px 560px at -12% 112%, rgba(1, 119, 104, .65), transparent 60%),
