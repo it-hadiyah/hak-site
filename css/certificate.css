@@ -474,6 +474,7 @@
 
 .cert-meta-item__value {
     display: block;
+    margin: 0;
     color: #ffffff;
     font-size: .94rem;
     font-weight: 800;
